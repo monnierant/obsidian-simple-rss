@@ -9,14 +9,35 @@ export interface SimpleRSSPluginSettings {
 	timeInterval: number;
 	feeds: SimpleRSSFeed[];
 	feedTypes: SimpleRSSFeedType[];
+	convertHtmlToMarkdown: boolean;
+	stripAllStyleTags: boolean;
 }
 
 export const DEFAULT_SETTINGS: SimpleRSSPluginSettings = {
 	defaultPath: "",
-	defaultTemplate: "Source: {{item.link}}\n\n{{item.description}}",
+	defaultTemplate: `# {{&item.title}}
+**Source:** [Open item]({{&item.link}})
+
+{{#item.body_md}}
+{{{item.body_md}}}
+{{/item.body_md}}
+
+{{^item.body_md}}
+{{#item.description}}
+{{&item.description}}
+{{/item.description}}
+{{/item.body_md}}
+
+{{^item.body_md}}
+{{^item.description}}
+{{&item.body_html}}
+{{/item.description}}
+{{/item.body_md}}`,
 	autoPull: false,
 	timeInterval: 60,
 	feeds: [],
+	convertHtmlToMarkdown: true,
+	stripAllStyleTags: true,
 	feedTypes: [
 		{
 			name: "Youtube",

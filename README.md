@@ -206,3 +206,40 @@ The plugin uses [Mustache](https://mustache.github.io) to format the feeds. You 
 -   `{{&item.comments}}` - Item comments
 -   `{{&item.categories}}` - Item categories
 -   `{{&item.pubDate}}` - Item publication date
+
+## HTML → Markdown Conversion (turndown)
+
+Convert HTML in RSS items into Markdown using [Turndown](https://github.com/domchristie/turndown). Especially useful for feeds with inline `<style>` blocks such as Beehiiv’s.
+
+New Settings:
+
+- **Convert HTML to Markdown (turndown)**: enable conversion.
+- **Strip all `<style>` blocks**: remove any remaining `<style>` tags prior to conversion.
+
+New Template Variables:
+
+- `{{{item.body_md}}}`: converted Markdown content.
+- `{{&item.body_html}}`: original HTML content.
+
+Example Template Snippet:
+
+```mustache
+# {{&item.title}}
+**Source:** [Open item]({{&item.link}})
+
+{{#item.body_md}}
+{{{item.body_md}}}
+{{/item.body_md}}
+
+{{^item.body_md}}
+{{#item.description}}
+{{&item.description}}
+{{/item.description}}
+{{/item.body_md}}
+
+{{^item.body_md}}
+{{^item.description}}
+{{&item.body_html}}
+{{/item.description}}
+{{/item.body_md}}
+```

@@ -84,6 +84,32 @@ export default class SimpleRSSSettingTab extends PluginSettingTab {
 					})
 			);
 
+		containerEl.createEl("h1", { text: "HTML → Markdown Conversion" });
+
+		new Setting(containerEl)
+			.setName("Convert HTML to Markdown (turndown)")
+			.setDesc("Convert feed HTML to Markdown using Turndown.")
+			.addToggle((toggle) =>
+				toggle
+					.setValue(this.plugin.settings.convertHtmlToMarkdown)
+					.onChange(async (value) => {
+						this.plugin.settings.convertHtmlToMarkdown = value;
+						await this.plugin.saveSettings();
+					})
+			);
+
+		new Setting(containerEl)
+			.setName("Strip all <style> blocks")
+			.setDesc("Remove any <style> blocks from content before conversion.")
+			.addToggle((toggle) =>
+				toggle
+					.setValue(this.plugin.settings.stripAllStyleTags)
+					.onChange(async (value) => {
+						this.plugin.settings.stripAllStyleTags = value;
+						await this.plugin.saveSettings();
+					})
+			);
+
 		this.feedPanel.display(containerEl.createEl("div", { cls: "Feeds" }));
 
 		this.feedTypePanel.display(

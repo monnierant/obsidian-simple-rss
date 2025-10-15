@@ -5,8 +5,11 @@ import SimpleRSSFeedType from "src/models/SimpleRSSFeedType";
 import axios from "axios";
 import { XMLParser } from "fast-xml-parser";
 import Parser from "rss-parser";
+import { htmlToMarkdown } from "src/utils/htmlToMarkdown";
+import { SimpleRSSPluginSettings } from "src/Settings/SimpleRSSPluginSettings";
 
 export default class Feeds {
+	settings: SimpleRSSPluginSettings;
 	feeds: SimpleRSSFeed[] = [];
 	feedTypes: SimpleRSSFeedType[] = [];
 	defaultPath = "";
@@ -35,6 +38,11 @@ export default class Feeds {
 
 	setDefaultPath(defaultPath: string): Feeds {
 		this.defaultPath = defaultPath;
+		return this;
+	}
+
+	setSettings(settings: SimpleRSSPluginSettings): Feeds {
+		this.settings = settings;
 		return this;
 	}
 
@@ -145,6 +153,19 @@ export default class Feeds {
 	}
 
 	parseItem(template: string, item: any, feed: any): string {
+		// Compute HTML and Markdown bodies
+		const contentEncoded = (item["content:encoded"] && (item["content:encoded"]["#"] ?? item["content:encoded"]))?.toString() ?? "";
+		const description = item.description?.toString() ?? "";
+		const bodyHtml = contentEncoded || description || "";
+		const bodyMd = this.settings.convertHtmlToMarkdown
+			? htmlToMarkdown(bodyHtml, {
+					stripAllStyleTags: this.settings.stripAllStyleTags,
+			  })
+			: "";
+
+		// Merge into item context
+		const contextItem = { ...item, body_html: bodyHtml, body_md: bodyMd };
+
 		let categories = "";
 		if (item.categories) {
 			item.categories.forEach((category: string) => {
@@ -156,7 +177,7 @@ export default class Feeds {
 		// find all {{item.*}} and replace them with the value
 		// result = this.replaceField(result, "feed", feed);
 		// result = this.replaceField(result, "item", item);
-		result = this.replaceFieldsMustache(result, { feed, item });
+		result = this.replaceFieldsMustache(result, { feed, item: contextItem });
 
 		return result;
 	}
