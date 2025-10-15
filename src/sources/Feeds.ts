@@ -160,7 +160,6 @@ export default class Feeds {
 		const bodyMd = this.settings.convertHtmlToMarkdown
 			? htmlToMarkdown(bodyHtml, {
 					stripAllStyleTags: this.settings.stripAllStyleTags,
-					stripBeehiivWrapper: this.settings.stripBeehiivWrapper,
 			  })
 			: "";
 

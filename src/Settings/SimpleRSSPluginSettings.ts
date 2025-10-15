@@ -10,7 +10,6 @@ export interface SimpleRSSPluginSettings {
 	feeds: SimpleRSSFeed[];
 	feedTypes: SimpleRSSFeedType[];
 	convertHtmlToMarkdown: boolean;
-	stripBeehiivWrapper: boolean;
 	stripAllStyleTags: boolean;
 }
 
@@ -38,7 +37,6 @@ export const DEFAULT_SETTINGS: SimpleRSSPluginSettings = {
 	timeInterval: 60,
 	feeds: [],
 	convertHtmlToMarkdown: true,
-	stripBeehiivWrapper: true,
 	stripAllStyleTags: true,
 	feedTypes: [
 		{

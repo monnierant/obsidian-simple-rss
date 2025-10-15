@@ -99,18 +99,6 @@ export default class SimpleRSSSettingTab extends PluginSettingTab {
 			);
 
 		new Setting(containerEl)
-			.setName("Strip Beehiiv wrapper (<div class='beehiiv'><style>…</style>)")
-			.setDesc("Remove Beehiiv's leading style wrapper before conversion.")
-			.addToggle((toggle) =>
-				toggle
-					.setValue(this.plugin.settings.stripBeehiivWrapper)
-					.onChange(async (value) => {
-						this.plugin.settings.stripBeehiivWrapper = value;
-						await this.plugin.saveSettings();
-					})
-			);
-
-		new Setting(containerEl)
 			.setName("Strip all <style> blocks")
 			.setDesc("Remove any <style> blocks from content before conversion.")
 			.addToggle((toggle) =>

@@ -214,7 +214,6 @@ Convert HTML in RSS items into Markdown using [Turndown](https://github.com/domc
 New Settings:
 
 - **Convert HTML to Markdown (turndown)**: enable conversion.
-- **Strip Beehiiv wrapper (`<div class='beehiiv'><style>…</style>`)**: remove Beehiiv’s leading wrapper before conversion.
 - **Strip all `<style>` blocks**: remove any remaining `<style>` tags prior to conversion.
 
 New Template Variables:
