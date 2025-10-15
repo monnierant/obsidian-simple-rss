@@ -50,7 +50,8 @@ export default class SimpleRSSPlugin extends Plugin {
 			.setFeeds(this.settings.feeds)
 			.setFeedTypes(this.settings.feedTypes)
 			.setDefaultPath(this.settings.defaultPath)
-			.setDefaultTemplate(this.settings.defaultTemplate);
+			.setDefaultTemplate(this.settings.defaultTemplate)
+			.setSettings(this.settings);
 	}
 
 	async saveSettings() {
